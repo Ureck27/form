@@ -29,3 +29,9 @@ app.post("/api/register",(req,res)=>{
     users.push(newUser)
     res.json({message:"user registered successfully " , user:newUser})
 });
+
+
+// test to make shor front ed and backend are conected 
+app.get("/api/ping", (req, res) => {
+  res.json({ message: "pong from backend" });
+});
