@@ -1,56 +1,77 @@
-import React from 'react'
-import { useState } from 'react'
+import React, { useState } from 'react';
+
 function Register() {
-  const [formData,setFormData]=useState({
-    first_name:"",
-    last_name:"",
-    birthday :"",
-    email:"",
-    password:""
-  })
-  const handleChange = (e)=>{}
+  const [formData, setFormData] = useState({
+    first_name: "",
+    last_name: "",
+    birthday: "",
+    email: "",
+    password: ""
+  });
+
+  const handleChange = (e) => {
+    setFormData({
+      ...formData,
+      [e.target.name]: e.target.value
+    });
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    console.log(formData);
+  };
+
   return (
-    <div>
-      <h2>Register</h2>
-       <input 
-       name='first_name'
-       placeholder='First name'
-       value={FormData.first_name} 
-       onChange={handleChange}
-       />
-       <br />
-       <input 
-       name='last_name'
-       placeholder='Last name'
-       value={FormData.last_name}
-       onChange={handleChange}
+    <form onSubmit={handleSubmit}>
+      <div>
+        <h2>Register</h2>
+
+        <input 
+          name="first_name"
+          placeholder="First name"
+          value={formData.first_name} 
+          onChange={handleChange}
         />
         <br />
+
+        <input 
+          name="last_name"
+          placeholder="Last name"
+          value={formData.last_name}
+          onChange={handleChange}
+        />
+        <br />
+
         <input
-        type='date'
-        name='birthday'
-        placeholder='birthday'
-        value={FormData.birthday}
-        onChange={handleChange}
+          type="date"
+          name="birthday"
+          value={formData.birthday}
+          onChange={handleChange}
         />
         <br />
-         <input
-        name='email'
-        placeholder='email'
-        value={FormData.email}
-        onChange={handleChange}
+
+        <input
+          type="email"
+          name="email"
+          placeholder="Email"
+          value={formData.email}
+          onChange={handleChange}
         />
         <br />
-         <input
-        name='password'
-        placeholder='password'
-        value={FormData.password}
-        onChange={handleChange}
+
+        <input
+          type="password"
+          name="password"
+          placeholder="Password"
+          value={formData.password}
+          onChange={handleChange}
         />
+        <br />
 
-
-    </div>
-  )
+        <button type="submit">Register</button>
+      </div>
+    </form>
+  );
 }
 
-export default Register
+export default Register;
